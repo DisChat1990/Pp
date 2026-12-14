@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Pizza | Reservation</title>
+
+    <style>
+        /* ===== GENERAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #102344;
+            --dark-navy: #09172e;
+            --gold: #f5a623;
+            --white: #ffffff;
+            --light: #f5f7fa;
+            --gray: #687386;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--light);
+            color: var(--navy);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: var(--dark-navy);
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .order-btn {
+            text-decoration: none;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .order-btn:hover {
+            background: var(--gold);
+            color: var(--dark-navy);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 350px;
+            padding: 65px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            background: linear-gradient(120deg, #102344, #203d68);
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--gold);
+        }
+
+        .hero-content p {
+            color: #e0e6ef;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark-navy);
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            font-size: 150px;
+            text-align: center;
+            min-width: 200px;
+            user-select: none;
+        }
+
+        /* ===== RESERVATION SECTION ===== */
+        .reservation-section {
+            padding: 65px 20px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: var(--gray);
+            font-size: 16px;
+        }
+
+        /* ===== FORM ===== */
+        .reservation-form {
+            background: white;
+            max-width: 850px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(16, 35, 68, 0.09);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d8deea;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            font-family: Arial, sans-serif;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(16, 35, 68, 0.1);
+        }
+
+        .field-hint {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 16px;
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold);
+            color: var(--dark-navy);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark-navy);
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        /* ===== POPUP ===== */
+        .popup {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 15, 35, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .popup.hidden {
+            display: none;
+        }
+
+        .popup-content {
+            background: white;
+            width: 100%;
+            max-width: 460px;
+            padding: 40px 30px;
+            border-radius: 18px;
+            text-align: center;
+            animation: appear 0.35s ease;
+        }
+
+        .popup-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .popup-content h2 {
+            margin-bottom: 12px;
+            font-size: 27px;
+            color: var(--navy);
+        }
+
+        .popup-content p {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .booking-summary {
+            background: var(--light);
+            border: 1px solid #d8deea;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 22px;
+            text-align: left;
+            font-size: 14px;
+            color: var(--navy);
+            line-height: 1.8;
+        }
+
+        .booking-summary.hidden {
+            display: none;
+        }
+
+        .popup-content button {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 13px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .popup-content button:hover {
+            background: var(--gold);
+            color: var(--dark-navy);
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 750px) {
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-image {
+                font-size: 100px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .reservation-form {
+                padding: 25px 20px;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            🍕 Big <span>Pizza</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#reservation">Menu</a>
+            <a href="#reservation" class="active">Reservation</a>
+            <a href="#footer">About</a>
+        </div>
+
+        <a href="#reservation" class="order-btn">
+            Book Now
+        </a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>
+                Enjoy Every Slice of
+                <span>Happiness!</span>
+            </h1>
+
+            <p>
+                Delicious pizza, fresh ingredients,
+                and unforgettable moments.
+                Reserve your table and enjoy the
+                Big Pizza experience.
+            </p>
+
+            <a href="#reservation" class="hero-btn">
+                Book Your Table
+            </a>
+        </div>
+
+        <div class="hero-image">
+            🍕
+        </div>
+    </section>
+
+    <!-- RESERVATION SECTION -->
+    <section class="reservation-section" id="reservation">
+        <div class="section-heading">
+            <h2>Reserve Your Table</h2>
+            <p>
+                Fill in your details and let us prepare
+                the perfect experience for you.
+            </p>
+        </div>
+
+        <form class="reservation-form" id="reservationForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter your phone number"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">Number of Guests</label>
+                    <input
+                        type="number"
+                        id="guests"
+                        min="1"
+                        max="20"
+                        placeholder="e.g. 2"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Reservation Date</label>
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Reservation Time</label>
+                    <input
+                        type="time"
+                        id="time"
+                        min="11:00"
+                        max="23:30"
+                        required
+                    >
+                    <span class="field-hint">Open daily: 11:00 AM – 11:30 PM</span>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="requests">Special Requests</label>
+                    <textarea
+                        id="requests"
+                        placeholder="Any special requests? (Optional)"
+                    ></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Confirm Reservation
+            </button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <p>
+            © 2026 <span>Big Pizza</span>.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+    <!-- POPUP -->
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <div class="popup-icon" id="popupIcon">🍕</div>
+
+            <h2 id="popupTitle">
+                Welcome to Big Pizza!
+            </h2>
+
+            <p id="popupMessage">
+                We're happy to have you here.
+                Get ready for a delicious experience!
+            </p>
+
+            <div class="booking-summary hidden" id="bookingSummary"></div>
+
+            <button type="button" id="popupButton">
+                Got it!
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const popup = document.getElementById("popup");
+        const popupIcon = document.getElementById("popupIcon");
+        const popupTitle = document.getElementById("popupTitle");
+        const popupMessage = document.getElementById("popupMessage");
+        const bookingSummary = document.getElementById("bookingSummary");
+        const popupButton = document.getElementById("popupButton");
+        const reservationForm = document.getElementById("reservationForm");
+        const dateInput = document.getElementById("date");
+
+        // Set today's local date as minimum
+        const today = new Date();
+        const localDate = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+        dateInput.min = localDate;
+
+        // Render booking details inside popup
+        function showBookingModal(booking) {
+            popupIcon.textContent = "✅";
+            popupTitle.textContent = "Reservation Confirmed!";
+            popupMessage.textContent = `Thank you, ${booking.name}! Your table has been reserved.`;
+
+            bookingSummary.innerHTML = "";
+            const details = [
+                `Reference: ${booking.reference}`,
+                `Name: ${booking.name}`,
+                `Guests: ${booking.guests}`,
+                `Date & Time: ${booking.date} at ${booking.time}`
+            ];
+
+            if (booking.requests) {
+                details.push(`Notes: ${booking.requests}`);
+            }
+
+            details.forEach((line) => {
+                const div = document.createElement("div");
+                div.textContent = line;
+                bookingSummary.appendChild(div);
+            });
+
+            bookingSummary.classList.remove("hidden");
+            popupButton.textContent = "Great!";
+            popup.classList.remove("hidden");
+        }
+
+        function closePopup() {
+            popup.classList.add("hidden");
+        }
+
+        popupButton.addEventListener("click", closePopup);
+
+        // Close on backdrop click
+        popup.addEventListener("click", (event) => {
+            if (event.target === popup) {
+                closePopup();
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !popup.classList.contains("hidden")) {
+                closePopup();
+            }
+        });
+
+        // Handle reservation submission
+        reservationForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const booking = {
+                reference: "#BP-" + Math.floor(1000 + Math.random() * 9000),
+                name: document.getElementById("name").value.trim(),
+                guests: document.getElementById("guests").value,
+                date: document.getElementById("date").value,
+                time: document.getElementById("time").value,
+                requests: document.getElementById("requests").value.trim()
+            };
+
+            showBookingModal(booking);
+
+            reservationForm.reset();
+            dateInput.min = localDate;
+        });
+    </script>
+</body>
+</html>
