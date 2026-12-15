@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact | big pizza.</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #F7F8FA;
+      color: #10243E;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #FFFFFF;
+      padding: 15px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #E2E6EE;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #10243E;
+      text-decoration: none;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #10243E;
+      font-weight: 500;
+    }
+
+    nav a.active,
+    nav a:hover {
+      color: #D6A85C;
+      font-weight: bold;
+    }
+
+    .btn-book {
+      background: #10243E;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 5px;
+      text-decoration: none;
+      border: 1px solid #D6A85C;
+      transition: 0.2s;
+    }
+
+    .btn-book:hover {
+      background: #D6A85C;
+      color: #10243E;
+    }
+
+    .hero {
+      background: #10243E;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 60px 20px;
+      border-bottom: 3px solid #D6A85C;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .hero p {
+      color: #D6A85C;
+    }
+
+    .main-wrapper {
+      max-width: 950px;
+      width: 100%;
+      margin: 50px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      color: #D6A85C;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .info-box h2 {
+      font-size: 30px;
+      margin-bottom: 22px;
+      color: #10243E;
+    }
+
+    .info-item {
+      margin-bottom: 16px;
+    }
+
+    .info-item h4 {
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: #10243E;
+    }
+
+    .info-item p {
+      font-size: 14px;
+      color: #4A5568;
+    }
+
+    .gold-text {
+      color: #D6A85C !important;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .contact-box {
+      background: #FFFFFF;
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #E2E6EE;
+      box-shadow: 0 4px 15px rgba(16, 36, 62, 0.05);
+    }
+
+    form label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: bold;
+      color: #10243E;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #CBD5E0;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    form input:focus, form textarea:focus {
+      border-color: #D6A85C;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      background: #10243E;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #D6A85C;
+      color: #10243E;
+    }
+
+    #statusMsg {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: #10243E;
+      color: #FFFFFF;
+      padding: 25px 8%;
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 3px solid #D6A85C;
+      font-size: 14px;
+    }
+
+    .footer-logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: #D6A85C;
+    }
+
+    footer a {
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #D6A85C;
+    }
+
+    @media (max-width: 768px) {
+      .main-wrapper {
+        grid-template-columns: 1fr;
+      }
+      footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">big pizza.</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">About Us</a>
+      <a href="Contact.html" class="active">Contact</a>
+      <a href="reservation.html">Reservation</a>
+    </nav>
+    <a href="reservation.html" class="btn-book">Book a Table</a>
+  </header>
+
+  <section class="hero">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you</p>
+  </section>
+
+  <main class="main-wrapper">
+    <div class="info-box">
+      <span class="tag">CONTACT INFORMATION</span>
+      <h2>We would love to hear from you.</h2>
+
+      <div class="info-item">
+        <h4>Our Location</h4>
+        <p>Tarh Al-Bahr Branch: Tarh Al-Bahr Street, next to Arkan Hotel, Port Said</p>
+      </div>
+
+      <div class="info-item">
+        <h4>Phone</h4>
+        <p class="gold-text" id="phoneText">01277065262</p>
+      </div>
+
+      <div class="info-item">
+        <h4>Email</h4>
+        <p class="gold-text" id="emailText">bigpizzaTX@gmail.com</p>
+      </div>
+
+      <div class="info-item">
+        <h4>Opening Hours</h4>
+        <p>Every day: 12:00 PM – 11:00 PM <span id="openStatus"></span></p>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <form id="contactForm">
+        <label>Name</label>
+        <input type="text" id="name" placeholder="Your Name" required>
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Your Email" required>
+
+        <label>Message</label>
+        <textarea id="message" rows="4" placeholder="Write your message..." required></textarea>
+
+        <button type="submit">Send Message</button>
+        <p id="statusMsg"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <span class="footer-logo">big pizza.</span>
+    <p>© 2026 big pizza. All rights reserved.</p>
+    <a href="Contact.html">Contact Us</a>
+  </footer>
+
+  <script>
+    var form = document.getElementById("contactForm");
+    var statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      var name = document.getElementById("name").value.trim();
+      var message = document.getElementById("message").value.trim();
+
+      if (name.length < 3) {
+        statusMsg.style.color = "red";
+        statusMsg.textContent = "Please enter a valid name (at least 3 letters).";
+        return;
+      }
+
+      if (message.length < 5) {
+        statusMsg.style.color = "red";
+        statusMsg.textContent = "Please write a longer message.";
+        return;
+      }
+
+      statusMsg.style.color = "green";
+      statusMsg.textContent = "Thank you " + name + ", your message has been sent!";
+      form.reset();
+    });
+
+    var openStatus = document.getElementById("openStatus");
+    var hour = new Date().getHours();
+
+    if (hour >= 12 && hour < 23) {
+      openStatus.textContent = "(Open Now)";
+      openStatus.style.color = "green";
+      openStatus.style.fontWeight = "bold";
+    } else {
+      openStatus.textContent = "(Closed Now)";
+      openStatus.style.color = "red";
+      openStatus.style.fontWeight = "bold";
+    }
+  </script>
+
+</body>
+</html>
