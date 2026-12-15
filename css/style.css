@@ -61,7 +61,7 @@ body {
     color: #10283f;
 }
 .menu-toggle {
-    display: none;
+     display: none;
     background: none;
     border: none;
     color: #10283f;
@@ -201,21 +201,25 @@ body {
         padding: 12px 0;
     }
     .menu-toggle {
-        display: block;
+         display: block;
     }
     .nav-links {
         display: none;
         width: 100%;
         flex-direction: column;
         gap: 0;
-        padding-top: 12px;
+        padding: 12px 0 0;
+        order: 4;
     }
     .nav-links.open {
         display: flex;
     }
+    .nav-links li {
+        width: 100%;
+    }
     .nav-links li a {
         display: block;
-        padding: 10px 0;
+        padding: 12px 0;
     }
     .nav-button {
         display: none;
