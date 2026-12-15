@@ -652,13 +652,20 @@
       </div>
     </div>
 
-    <nav>
-      <a href="index.html" class="active">Home</a>
-      <a href="menu.html">Menu</a>
-      <a href="about.html">About</a>
-      <a href="reservation.html">Reservation</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+    <nav class="navbar container">
+            <a class="logo" href="index.html">big pizza<span>.</span></a>
+            <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+                ☰
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a class="active" href="about.html">About Us</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <a href="reservation.html" class="nav-button">Book a Table</a>
+        </nav>
 
     <a href="#reservation" class="btn btn-gold">Book A Table</a>
   </header>
